@@ -1,0 +1,16 @@
+{
+  "name": "config-app",
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint src",
+    "format": "prettier --write ."
+  },
+  "prettier": {
+    "semi": true
+  },
+  "devDependencies": {
+    "prettier": "^3.2.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "@types/node": "^20.11.0"
+  }
+}

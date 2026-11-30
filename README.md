@@ -1,0 +1,116 @@
+# deadweight
+
+Find dependencies in `package.json` that nothing in your project uses.
+
+`depcheck` is the tool everyone reaches for and it has been quiet for years. `deadweight` is a small, dependency-free replacement that understands the places a package can be used without being imported: npm scripts, eslint and prettier configs, plugin name conventions, `@types/*` pairs, the automatic JSX runtime, TypeScript, and monorepos.
+
+```console
+$ deadweight
+deadweight 0.1.0
+project  /home/me/app (3 packages)
+
+package  .
+  dependencies    0 used · 0 unused
+  devDependencies 1 used · 1 unused
+    unused  rimraf                       not imported and not named in any config or script
+    used    typescript                   TypeScript sources in the package
+
+package  packages/a (@monorepo/a)
+  dependencies    1 used · 0 unused
+    used    react                        automatic JSX runtime in tsconfig.json
+  devDependencies 0 used · 0 unused
+
+package  packages/b (@monorepo/b)
+  dependencies    1 used · 1 unused
+    unused  lodash                       not imported and not named in any config or script
+    used    axios                        imported in src/index.ts
+
+2 unused dependencies.
+Remove them with: deadweight --fix
+```
+
+## Install
+
+```console
+$ npm install --global deadweight
+```
+
+or run it without installing:
+
+```console
+$ npx deadweight
+```
+
+Node 18 or newer. No dependencies.
+
+## Usage
+
+```console
+deadweight [dir] [--json] [--check] [--prod] [--verbose] [--ignore <name>] [--fix]
+```
+
+| Flag | What it does |
+| --- | --- |
+| `--json` | Print the result as JSON, including the reason each package counts as used. |
+| `--check` | Exit 1 when an unused dependency is found. Use it in CI. |
+| `--prod` | Only look at `dependencies`, skip `devDependencies`. |
+| `--verbose` | List used dependencies with the evidence for each one. |
+| `--ignore <name>` | Never report this package. Repeatable. |
+| `--fix` | Remove the unused entries from `package.json`. |
+
+Exit codes: `0` clean, `1` unused dependencies found with `--check`, `2` no readable `package.json`.
+
+### CI
+
+```yaml
+- name: Check for dead dependencies
+  run: npx deadweight --check
+```
+
+### Before removing anything
+
+Run with `--verbose` first. The report tells you why every remaining package counts as used, so a surprise removal is easy to spot:
+
+```console
+$ deadweight --verbose
+  devDependencies 5 used · 1 unused
+    used    @types/node                  Node built-in modules are imported
+    used    eslint-config-airbnb         named in a config file or package.json field
+    used    prettier                     named in a config file or package.json field
+    used    typescript                   TypeScript sources in the package
+    unused  left-pad                     not imported and not named in any config or script
+```
+
+`--fix` rewrites `package.json` in place, keeping the 2-space indentation. Commit the change, run your tests, and remove the lockfile entries with your package manager.
+
+## What counts as used
+
+A dependency is used when any of these is true:
+
+1. It is imported from a source file: `import`, `export ... from`, `require()`, dynamic `import()`, `require.resolve()`, CSS `@import`/`@use`, or `@jsxImportSource`.
+2. Its name, or its conventional alias, appears in a config file or a tool field in `package.json` (`eslintConfig`, `prettier`, `babel`, `jest`, `lint-staged`, `browserslist`, and friends). `eslint-config-airbnb` matches `airbnb`, `prettier-plugin-tailwindcss` matches `tailwindcss`.
+3. One of its binaries is run by an npm script, either from the installed `bin` field or from the package name.
+4. It is a tool that works without being imported: `typescript` when the package has `.ts`/`.tsx` files, `@types/node` when Node built-ins are imported, `react` when `tsconfig.json` sets `jsx: react-jsx` and JSX files exist, `sass` or `less` when stylesheet sources exist.
+5. It is the base package of a used `@types/*` package.
+6. In a monorepo, a root dependency imported by any workspace counts as used at the root.
+
+Workspaces are read from the `workspaces` field, including `packages/*` globs.
+
+## Limits
+
+- Dynamic requires whose argument is built at runtime (`require(path.join(dir, name))`) cannot be seen. If a package is loaded that way, add it with `--ignore`.
+- Bundler aliases (`@/components` pointing into a dependency) are not resolved. The dependency will be reported if nothing else references it.
+- Tools used outside npm, such as a formatter invoked by an editor plugin or a CLI run from a Dockerfile, are invisible. `--ignore` covers them.
+- The report is a shortlist, not a verdict. Read it before running `--fix`.
+
+## Tests
+
+```console
+$ npm test
+```
+
+15 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

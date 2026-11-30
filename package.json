@@ -1,0 +1,31 @@
+{
+  "name": "deadweight",
+  "version": "0.1.0",
+  "description": "Find dependencies in package.json that nothing in your project uses.",
+  "type": "module",
+  "bin": {
+    "deadweight": "bin/deadweight.js"
+  },
+  "main": "src/analyze.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/scan.test.js test/analyze.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dependencies",
+    "unused",
+    "package.json",
+    "monorepo",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Lumio"
+}
