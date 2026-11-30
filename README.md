@@ -1,29 +1,31 @@
 # deadweight
 
+[![CI](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+
 Find dependencies in `package.json` that nothing in your project uses.
 
 `depcheck` is the tool everyone reaches for and it has been quiet for years. `deadweight` is a small, dependency-free replacement that understands the places a package can be used without being imported: npm scripts, eslint and prettier configs, plugin name conventions, `@types/*` pairs, the automatic JSX runtime, TypeScript, and monorepos.
 
+![deadweight real run](docs/terminal.png)
+
 ```console
 $ deadweight
 deadweight 0.1.0
-project  /home/me/app (3 packages)
+project  /tmp/monorepo (3 packages)
 
 package  .
   dependencies    0 used · 0 unused
   devDependencies 1 used · 1 unused
     unused  rimraf                       not imported and not named in any config or script
-    used    typescript                   TypeScript sources in the package
 
 package  packages/a (@monorepo/a)
   dependencies    1 used · 0 unused
-    used    react                        automatic JSX runtime in tsconfig.json
   devDependencies 0 used · 0 unused
 
 package  packages/b (@monorepo/b)
   dependencies    1 used · 1 unused
     unused  lodash                       not imported and not named in any config or script
-    used    axios                        imported in src/index.ts
+  devDependencies 0 used · 0 unused
 
 2 unused dependencies.
 Remove them with: deadweight --fix
@@ -32,13 +34,13 @@ Remove them with: deadweight --fix
 ## Install
 
 ```console
-$ npm install --global deadweight
+$ npm install --global github:lumiocraft/lumio-deadweight
 ```
 
 or run it without installing:
 
 ```console
-$ npx deadweight
+$ npx github:lumiocraft/lumio-deadweight
 ```
 
 Node 18 or newer. No dependencies.
@@ -64,7 +66,7 @@ Exit codes: `0` clean, `1` unused dependencies found with `--check`, `2` no read
 
 ```yaml
 - name: Check for dead dependencies
-  run: npx deadweight --check
+  run: npx github:lumiocraft/lumio-deadweight --check
 ```
 
 ### Before removing anything
