@@ -48,6 +48,11 @@ test("workspaces are analyzed separately and the root sees their files", () => {
   assert.deepEqual(packageB.unused.map((entry) => entry.name), ["lodash"]);
 });
 
+test("plugin extends strings and test environments count as used", () => {
+  const result = analyzeProject(fixture("plugins"));
+  assert.deepEqual(unusedNames(result), []);
+});
+
 test("short names cover the common plugin conventions", () => {
   assert.ok(shortNames("eslint-config-airbnb").has("airbnb"));
   assert.ok(shortNames("prettier-plugin-tailwindcss").has("tailwindcss"));

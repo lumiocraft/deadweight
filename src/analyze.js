@@ -54,12 +54,19 @@ export function shortNames(name) {
 }
 
 function tokensOf(text) {
-  return new Set(
-    text
-      .split(/[^A-Za-z0-9@/._-]+/)
-      .map((token) => token.replace(/^[-_.]+|[-_.]+$/g, ""))
-      .filter(Boolean)
-  );
+  const tokens = new Set();
+  for (const token of text.split(/[^A-Za-z0-9@/._:-]+/)) {
+    const cleaned = token.replace(/^[-_.]+|[-_.]+$/g, "");
+    if (!cleaned) continue;
+    tokens.add(cleaned);
+    // "plugin:react-hooks/recommended" and "@scope/plugin/sub" both name a
+    // package somewhere inside a longer config string.
+    for (const part of cleaned.split(/[/:]/)) {
+      const trimmed = part.replace(/^[-_.]+|[-_.]+$/g, "");
+      if (trimmed) tokens.add(trimmed);
+    }
+  }
+  return tokens;
 }
 
 function scriptTokens(scripts) {
@@ -135,6 +142,9 @@ function specialCase(name, context, imports, usedPackages) {
   }
   if (name === "less" && context.hasStylesheets) {
     return "stylesheet sources are present";
+  }
+  if (name === "jsdom" && (context.tokens.has("jest") || context.tokens.has("vitest"))) {
+    return "test environment for jest or vitest";
   }
   if (name.startsWith("@types/")) {
     const base = name.slice("@types/".length).replace(/__/g, "/");
