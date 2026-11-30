@@ -1,0 +1,12 @@
+{
+  "name": "types-order",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@types/sinon": "^17.0.0",
+    "@types/sinonjs__fake-timers": "^8.1.0",
+    "@types/express": "^4.17.0",
+    "sinon": "^17.0.0",
+    "express": "^4.18.0",
+    "@sinonjs/fake-timers": "^10.3.0"
+  }
+}

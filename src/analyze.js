@@ -117,6 +117,7 @@ function collectContext(pkg, scan, projectRoot) {
 
   return {
     tokens: tokensOf(configText),
+    weakTokens: scan.weakTokens,
     scripts: scriptTokens(pkg.scripts),
     jsx: tsconfigJsx(scan.dir),
     hasTsFiles: scan.hasTsFiles,
@@ -145,10 +146,6 @@ function specialCase(name, context, imports, usedPackages) {
   }
   if (name === "jsdom" && (context.tokens.has("jest") || context.tokens.has("vitest"))) {
     return "test environment for jest or vitest";
-  }
-  if (name.startsWith("@types/")) {
-    const base = name.slice("@types/".length).replace(/__/g, "/");
-    if (usedPackages.has(base)) return `types for ${base}, which is used`;
   }
   if (imports.has(name)) return `imported in ${imports.get(name)}`;
   return "";
@@ -240,6 +237,14 @@ export function analyzeProject(projectRoot) {
             }
           }
         }
+        if (!evidence) {
+          for (const alias of shortNames(name)) {
+            if (context.weakTokens.has(alias)) {
+              evidence = "named in an example or script file";
+              break;
+            }
+          }
+        }
 
         if (evidence) {
           used.push({ name, section: section.key, evidence });
@@ -249,6 +254,23 @@ export function analyzeProject(projectRoot) {
         }
       }
     }
+
+    // @types/foo only makes sense next to foo, and foo may be listed after it.
+    const stillUnused = [];
+    for (const entry of unused) {
+      if (entry.name.startsWith("@types/")) {
+        let base = entry.name.slice("@types/".length).replace(/__/g, "/");
+        if (base.includes("/") && !base.startsWith("@")) base = `@${base}`;
+        if (usedNames.has(base)) {
+          used.push({ name: entry.name, section: entry.section, evidence: `types for ${base}, which is used` });
+          usedNames.add(entry.name);
+          continue;
+        }
+      }
+      stillUnused.push(entry);
+    }
+    unused.length = 0;
+    unused.push(...stillUnused);
 
     packages.push({
       dir,

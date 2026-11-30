@@ -48,6 +48,11 @@ test("workspaces are analyzed separately and the root sees their files", () => {
   assert.deepEqual(packageB.unused.map((entry) => entry.name), ["lodash"]);
 });
 
+test("@types packages resolve after the base package is known", () => {
+  const result = analyzeProject(fixture("types-order"));
+  assert.deepEqual(unusedNames(result), []);
+});
+
 test("plugin extends strings and test environments count as used", () => {
   const result = analyzeProject(fixture("plugins"));
   assert.deepEqual(unusedNames(result), []);

@@ -90,9 +90,10 @@ A dependency is used when any of these is true:
 1. It is imported from a source file: `import`, `export ... from`, `require()`, dynamic `import()`, `require.resolve()`, CSS `@import`/`@use`, or `@jsxImportSource`.
 2. Its name, or its conventional alias, appears in a config file or a tool field in `package.json` (`eslintConfig`, `prettier`, `babel`, `jest`, `lint-staged`, `browserslist`, and friends). `eslint-config-airbnb` matches `airbnb`, `prettier-plugin-tailwindcss` matches `tailwindcss`.
 3. One of its binaries is run by an npm script, either from the installed `bin` field or from the package name.
-4. It is a tool that works without being imported: `typescript` when the package has `.ts`/`.tsx` files, `@types/node` when Node built-ins are imported, `react` when `tsconfig.json` sets `jsx: react-jsx` and JSX files exist, `sass` or `less` when stylesheet sources exist.
-5. It is the base package of a used `@types/*` package.
-6. In a monorepo, a root dependency imported by any workspace counts as used at the root.
+4. It is a tool that works without being imported: `typescript` when the package has `.ts`/`.tsx` files, `@types/node` when Node built-ins are imported, `react` when `tsconfig.json` sets `jsx: react-jsx` and JSX files exist, `sass` or `less` when stylesheet sources exist, `jsdom` when jest or vitest is used.
+5. Its name appears as a string in an `examples/`, `demo/`, `docs/`, `scripts/` or `benchmark/` directory. This is real evidence but weaker than an import, and the report says so.
+6. It is the base package of a used `@types/*` package.
+7. In a monorepo, a root dependency imported by any workspace counts as used at the root.
 
 Workspaces are read from the `workspaces` field, including `packages/*` globs.
 
@@ -109,7 +110,7 @@ Workspaces are read from the `workspaces` field, including `packages/*` globs.
 $ npm test
 ```
 
-16 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
+17 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
 
 ## License
 

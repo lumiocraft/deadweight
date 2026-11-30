@@ -59,6 +59,11 @@ const CONFIG_EXTENSIONS = new Set([
 
 const MAX_FILE_BYTES = 1024 * 1024;
 
+// Directories where a package can be named without being imported: examples,
+// demos and one-off scripts. Evidence from here is real but weaker than an
+// import, so it is reported separately.
+const WEAK_DIRS = new Set(["example", "examples", "demo", "demos", "docs", "scripts", "benchmark", "benchmarks"]);
+
 const SPECIFIER_PATTERNS = [
   /\bimport\s+(?:[^'"();]*?\bfrom\s*)?["']([^"']+)["']/g,
   /\bexport\s+(?:\*[^'"]*?|\{[^}]*?\})\s*from\s*["']([^"']+)["']/g,
@@ -158,12 +163,19 @@ export function scanPackage(dir) {
 
   const imports = new Map(); // package name -> first file that imported it
   const builtinImports = new Set();
+  const weakTokens = new Set();
   for (const file of files) {
     let source;
     try {
       source = fs.readFileSync(file, "utf8");
     } catch {
       continue;
+    }
+    const relative = path.relative(dir, file).split(path.sep);
+    if (relative.slice(0, -1).some((part) => WEAK_DIRS.has(part))) {
+      for (const match of source.matchAll(/["'`]([A-Za-z0-9@][\w@/.-]{1,80})["'`]/g)) {
+        weakTokens.add(match[1]);
+      }
     }
     for (const specifier of extractSpecifiers(source)) {
       if (specifier.startsWith("node:") || BUILTINS.has(specifier)) builtinImports.add(specifier);
@@ -184,6 +196,7 @@ export function scanPackage(dir) {
     files,
     imports,
     builtinImports,
+    weakTokens,
     configs,
     hasTsFiles,
     hasTsx,
