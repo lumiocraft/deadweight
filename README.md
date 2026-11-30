@@ -109,7 +109,7 @@ Workspaces are read from the `workspaces` field, including `packages/*` globs.
 $ npm test
 ```
 
-15 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
+16 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
 
 ## License
 
