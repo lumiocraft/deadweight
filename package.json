@@ -27,5 +27,13 @@
     "cli"
   ],
   "license": "MIT",
-  "author": "Lumio"
+  "author": "Lumio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/botyoiu852/lumio-deadweight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/botyoiu852/lumio-deadweight/issues"
+  },
+  "homepage": "https://github.com/botyoiu852/lumio-deadweight#readme"
 }
