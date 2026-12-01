@@ -1,6 +1,6 @@
 # deadweight
 
-[![CI](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 Find dependencies in `package.json` that nothing in your project uses.
 
