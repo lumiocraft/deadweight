@@ -1,6 +1,6 @@
 {
   "name": "deadweight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find dependencies in package.json that nothing in your project uses.",
   "type": "module",
   "bin": {

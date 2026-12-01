@@ -10,7 +10,7 @@ Find dependencies in `package.json` that nothing in your project uses.
 
 ```console
 $ deadweight
-deadweight 0.1.0
+deadweight 0.1.1
 project  /tmp/monorepo (3 packages)
 
 package  .

@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { analyzeProject, removeUnused } from "./analyze.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 const HELP = `deadweight ${VERSION}
 
