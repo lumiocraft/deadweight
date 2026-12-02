@@ -1,6 +1,6 @@
 # deadweight
 
-[![CI](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-deadweight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/lumiocraft/deadweight/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/deadweight/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 Find dependencies in `package.json` that nothing in your project uses.
 
@@ -34,13 +34,13 @@ Remove them with: deadweight --fix
 ## Install
 
 ```console
-$ npm install --global github:lumiocraft/lumio-deadweight
+$ npm install --global github:lumiocraft/deadweight
 ```
 
 or run it without installing:
 
 ```console
-$ npx github:lumiocraft/lumio-deadweight
+$ npx github:lumiocraft/deadweight
 ```
 
 Node 18 or newer. No dependencies.
@@ -66,7 +66,7 @@ Exit codes: `0` clean, `1` unused dependencies found with `--check`, `2` no read
 
 ```yaml
 - name: Check for dead dependencies
-  run: npx github:lumiocraft/lumio-deadweight --check
+  run: npx github:lumiocraft/deadweight --check
 ```
 
 ### Before removing anything

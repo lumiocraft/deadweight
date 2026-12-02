@@ -30,10 +30,10 @@
   "author": "Lumio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumiocraft/lumio-deadweight.git"
+    "url": "git+https://github.com/lumiocraft/deadweight.git"
   },
   "bugs": {
-    "url": "https://github.com/lumiocraft/lumio-deadweight/issues"
+    "url": "https://github.com/lumiocraft/deadweight/issues"
   },
-  "homepage": "https://github.com/lumiocraft/lumio-deadweight#readme"
+  "homepage": "https://github.com/lumiocraft/deadweight#readme"
 }
