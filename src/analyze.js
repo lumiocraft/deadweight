@@ -123,6 +123,8 @@ function collectContext(pkg, scan, projectRoot) {
     hasTsFiles: scan.hasTsFiles,
     hasTsx: scan.hasTsx,
     hasStylesheets: scan.hasStylesheets,
+    hasHusky: scan.hasHusky,
+    hasPostcssConfig: scan.hasPostcssConfig,
     importedBuiltin: scan.builtinImports.size > 0,
     projectRoot,
   };
@@ -143,6 +145,12 @@ function specialCase(name, context, imports, usedPackages) {
   }
   if (name === "less" && context.hasStylesheets) {
     return "stylesheet sources are present";
+  }
+  if (name === "husky" && context.hasHusky) {
+    return "a .husky directory is present";
+  }
+  if (name === "postcss" && context.hasPostcssConfig) {
+    return "a PostCSS config file is present";
   }
   if (name === "jsdom" && (context.tokens.has("jest") || context.tokens.has("vitest"))) {
     return "test environment for jest or vitest";
@@ -288,6 +296,13 @@ export function analyzeProject(projectRoot) {
   };
 }
 
+// Keep the file's own indentation (tabs or N spaces) instead of forcing 2 spaces.
+function detectIndent(text) {
+  const match = text.match(/^([ \t]+)"/m);
+  if (!match) return 2;
+  return match[1][0] === "\t" ? "\t" : match[1].length;
+}
+
 export function removeUnused(projectRoot, result) {
   const removed = [];
   for (const pkg of result.packages) {
@@ -301,7 +316,11 @@ export function removeUnused(projectRoot, result) {
         removed.push({ package: pkg.relative, name: entry.name, section: entry.section });
       }
     }
-    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    const original = fs.readFileSync(manifestPath, "utf8");
+    const indent = detectIndent(original);
+    const newline = original.includes("\r\n") ? "\r\n" : "\n";
+    const text = JSON.stringify(manifest, null, indent).replace(/\n/g, newline);
+    fs.writeFileSync(manifestPath, original.endsWith("\n") ? text + newline : text);
   }
   return removed;
 }

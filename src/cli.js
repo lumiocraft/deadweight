@@ -45,7 +45,8 @@ function parseArgs(argv) {
     else if (arg === "--fix") options.fix = true;
     else if (arg === "--ignore") {
       index += 1;
-      if (argv[index]) options.ignore.add(argv[index]);
+      if (!argv[index] || argv[index].startsWith("-")) throw new Error("--ignore needs a package name");
+      options.ignore.add(argv[index]);
     } else if (arg === "--version") options.version = true;
     else if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg.startsWith("-")) throw new Error(`unknown option ${arg}`);

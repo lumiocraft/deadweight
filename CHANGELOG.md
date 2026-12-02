@@ -1,4 +1,12 @@
 # Changelog
+
+## Unreleased
+
+- Fix: stylesheets were never scanned, so `sass`/`less` were always reported unused and CSS `@import` was never read.
+- Fix: commented-out imports no longer count as a use.
+- husky (`.husky` directory) and postcss (PostCSS config file) count as used.
+- `--fix` keeps the file's own indentation and line endings.
+- `--ignore` without a name is now an error.
 ## 0.1.1
 
 - Re-captured docs/terminal.png: same real run over the bundled monorepo fixture. The output text is the real captured run, verbatim; the window frame around it (title bar, dots, colors) is a rendered terminal frame in the warm Lumio palette, not a photo of a screen.

@@ -83,13 +83,13 @@ $ deadweight --verbose
     unused  left-pad                     not imported and not named in any config or script
 ```
 
-`--fix` rewrites `package.json` in place, keeping the 2-space indentation. Commit the change, run your tests, and remove the lockfile entries with your package manager.
+`--fix` rewrites `package.json` in place, keeping its own indentation (tabs or spaces) and trailing newline. Commit the change, run your tests, and remove the lockfile entries with your package manager.
 
 ## What counts as used
 
 A dependency is used when any of these is true:
 
-1. It is imported from a source file: `import`, `export ... from`, `require()`, dynamic `import()`, `require.resolve()`, CSS `@import`/`@use`, or `@jsxImportSource`.
+1. It is imported from a source file: `import`, `export ... from`, `require()`, dynamic `import()`, `require.resolve()`, CSS `@import`/`@use` (in .css, .scss, .sass, .less and .styl files), or `@jsxImportSource`.
 2. Its name, or its conventional alias, appears in a config file or a tool field in `package.json` (`eslintConfig`, `prettier`, `babel`, `jest`, `lint-staged`, `browserslist`, and friends). `eslint-config-airbnb` matches `airbnb`, `prettier-plugin-tailwindcss` matches `tailwindcss`.
 3. One of its binaries is run by an npm script, either from the installed `bin` field or from the package name.
 4. It is a tool that works without being imported: `typescript` when the package has `.ts`/`.tsx` files, `@types/node` when Node built-ins are imported, `react` when `tsconfig.json` sets `jsx: react-jsx` and JSX files exist, `sass` or `less` when stylesheet sources exist, `jsdom` when jest or vitest is used.
@@ -103,6 +103,7 @@ Workspaces are read from the `workspaces` field, including `packages/*` globs.
 
 - Dynamic requires whose argument is built at runtime (`require(path.join(dir, name))`) cannot be seen. If a package is loaded that way, add it with `--ignore`.
 - Bundler aliases (`@/components` pointing into a dependency) are not resolved. The dependency will be reported if nothing else references it.
+- Comments are ignored, but an import-looking line inside a template string or other string literal still counts as a use.
 - Tools used outside npm, such as a formatter invoked by an editor plugin or a CLI run from a Dockerfile, are invisible. `--ignore` covers them.
 - The report is a shortlist, not a verdict. Read it before running `--fix`.
 
@@ -112,7 +113,7 @@ Workspaces are read from the `workspaces` field, including `packages/*` globs.
 $ npm test
 ```
 
-17 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
+22 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
 
 ## License
 

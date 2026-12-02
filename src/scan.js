@@ -44,6 +44,8 @@ const SOURCE_EXTENSIONS = new Set([
   ".mdx",
 ]);
 
+const STYLE_EXTENSIONS = new Set([".css", ".scss", ".sass", ".less", ".styl"]);
+
 const CONFIG_EXTENSIONS = new Set([
   ".js",
   ".cjs",
@@ -87,7 +89,17 @@ export function packageNameOf(specifier) {
   return spec.split("/")[0];
 }
 
-export function extractSpecifiers(source) {
+// Remove comments so a commented-out import does not count as a use.
+// A // only starts a comment at the start of a line or after whitespace or
+// punctuation, so URLs such as https://example.com are left alone.
+export function stripComments(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/(^|[\s;{}()=,])\/\/[^\n]*/g, "$1");
+}
+
+export function extractSpecifiers(rawSource) {
+  const source = stripComments(rawSource);
   const found = new Set();
   for (const pattern of SPECIFIER_PATTERNS) {
     pattern.lastIndex = 0;
@@ -96,6 +108,8 @@ export function extractSpecifiers(source) {
       found.add(match[1]);
     }
   }
+  // @jsxImportSource lives inside a comment, so read it from the raw text.
+  for (const match of rawSource.matchAll(/@jsxImportSource\s+([\w@/.-]+)/g)) found.add(match[1]);
   return found;
 }
 
@@ -117,7 +131,7 @@ function walk(dir, files, root) {
       continue;
     }
     const extension = path.extname(entry.name).toLowerCase();
-    if (!SOURCE_EXTENSIONS.has(extension)) continue;
+    if (!SOURCE_EXTENSIONS.has(extension) && !STYLE_EXTENSIONS.has(extension)) continue;
     try {
       const stat = fs.statSync(full);
       if (stat.size > MAX_FILE_BYTES) continue;
@@ -189,6 +203,8 @@ export function scanPackage(dir) {
   const configs = readConfigFiles(dir);
   const hasTsFiles = files.some((file) => /\.(ts|tsx|mts|cts)$/.test(file));
   const hasTsx = files.some((file) => /\.(jsx|tsx)$/.test(file));
+  const hasHusky = fs.existsSync(path.join(dir, ".husky"));
+  const hasPostcssConfig = fs.readdirSync(dir).some((name) => /^(\.postcssrc|postcss\.config\.)/.test(name));
   const hasStylesheets = files.some((file) => /\.(scss|sass|less|styl)$/.test(file));
 
   return {
@@ -201,6 +217,8 @@ export function scanPackage(dir) {
     hasTsFiles,
     hasTsx,
     hasStylesheets,
+    hasHusky,
+    hasPostcssConfig,
   };
 }
 
