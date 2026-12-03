@@ -31,6 +31,22 @@ package  packages/b (@monorepo/b)
 Remove them with: deadweight --fix
 ```
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install --global github:lumiocraft/deadweight
+   ```
+
+2. Run it in a project:
+
+   ```sh
+   deadweight
+   ```
+
+3. It lists the packages in `package.json` that nothing imports. `--check` turns that into a CI failure; [Usage](#usage) has the rest.
+
 ## Install
 
 ```console
