@@ -17,6 +17,7 @@ jobs:
       - run: npm test
       - name: Pack
         run: |
+          mkdir -p dist
           npm pack --pack-destination dist
           (cd dist && sha256sum *.tgz > SHA256SUMS.txt && cat SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
