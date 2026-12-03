@@ -10,7 +10,7 @@ Find dependencies in `package.json` that nothing in your project uses.
 
 ```console
 $ deadweight
-deadweight 0.1.1
+deadweight 0.1.2
 project  /tmp/monorepo (3 packages)
 
 package  .
@@ -47,13 +47,7 @@ Remove them with: deadweight --fix
 
 3. It lists the packages in `package.json` that nothing imports. `--check` turns that into a CI failure; [Usage](#usage) has the rest.
 
-## Install
-
-```console
-$ npm install --global github:lumiocraft/deadweight
-```
-
-or run it without installing:
+Run it without installing:
 
 ```console
 $ npx github:lumiocraft/deadweight
@@ -129,7 +123,7 @@ Workspaces are read from the `workspaces` field, including `packages/*` globs.
 $ npm test
 ```
 
-22 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
+17 tests on the Node built-in test runner, no dependencies: specifier extraction, scoped and subpath packages, config and script references, `@types` pairs, the JSX runtime, workspaces, and the CLI end to end including exit codes and `--fix`.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Fix: stylesheets were never scanned, so `sass`/`less` were always reported unused and CSS `@import` was never read.
 - Fix: commented-out imports no longer count as a use.
